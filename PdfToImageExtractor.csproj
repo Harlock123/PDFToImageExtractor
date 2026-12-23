@@ -1,16 +1,42 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Published as one self-contained, self-extracting file per platform (no .NET to install), with Docnet's
+         PDFium library packed inside and unpacked on first start. Not native AOT or trimmed. -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- The one place the version is set: the version option prints it, and the release tag is v<this>. -->
+    <Version>0.1.0</Version>
+    <!-- Assets/make-icons.sh renders it from Assets/AppIcon.svg; it is embedded in the Windows .exe. -->
+    <ApplicationIcon>Assets/AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Docnet.Core" Version="2.6.0" />
     <PackageReference Include="PDFium.NET" Version="1.0.12" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.11" />
+    <!-- 3.1.12 is the newest ImageSharp that builds without a Six Labors licence key (3.2.0 and later refuse to). -->
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- ImageSharp advisories fixed only in 3.2.0, none on a path this tool uses: it builds images from PDFium's raw
+         pixels (no decoding), applies Grayscale and writes PNG. No TIFF, no ICC profiles, no HistogramEqualization.
+         Check again before adding any image decoding or another of those features. -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gwg2-r3hj-4w44" /> <!-- ICC CLUT parsing -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" /> <!-- BigTIFF decoder loop -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j3p4-wp97-rph4" /> <!-- HistogramEqualization -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j9gm-c75j-xc9q" /> <!-- TIFF CCITT T4 encoder -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jjfr-hcj7-qf5w" /> <!-- TIFF CCITT T6 encoder -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-v76p-62qx-wwq2" /> <!-- tiled fax TIFF decoder -->
   </ItemGroup>
 
 </Project>

@@ -416,3 +416,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# What the tool writes beside the sample PDFs
+OutputImages/

@@ -6,15 +6,26 @@ using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.Processing;
-using SixLabors.ImageSharp.PixelFormats;
 
 class Program
 {
+    /// <summary>"0.1.0", from the Version in the project file.</summary>
+    static string Version =>
+        typeof(Program).Assembly.GetName().Version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "?";
+
     static void Main(string[] args)
     {
+        // Lets a build check that a published program starts.
+        if (args is ["--version" or "-v"])
+        {
+            Console.WriteLine($"PdfToImageExtractor {Version}");
+            return;
+        }
+
         if (args.Length == 0)
         {
-            Console.WriteLine("Usage: PdfToImageExtractor.exe <path-to-pdf-file>");
+            Console.WriteLine("Usage: PdfToImageExtractor <path-to-pdf-file>");
+            Console.WriteLine("       PdfToImageExtractor --version");
             return;
         }
 

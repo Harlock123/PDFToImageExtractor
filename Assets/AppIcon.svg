@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- PdfToImageExtractor's icon: a PDF page turned into a picture (it renders every page to a greyscale PNG):
+       the page at the back, an arrow, and the grey photo (mountains and sun) it becomes, on the dark panel the
+       AVA apps share.
+       The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after changing it.
+       AppIcon-small.svg is the same picture with fewer, heavier shapes, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6ebff"/>
+      <stop offset="1" stop-color="#b8c2ea"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f2f2"/>
+      <stop offset="1" stop-color="#bdbdbd"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#7aa2f7" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- the PDF page, corner folded -->
+  <path d="M36 30 H116 L148 62 V160 Q148 170 138 170 H46 Q36 170 36 160 Z" fill="url(#paper)"/>
+  <path d="M116 30 V54 Q116 62 124 62 H148 Z" fill="#8390c4"/>
+  <rect x="26" y="46" width="76" height="32" rx="8" fill="#f7768e"/>
+  <text x="64" y="71" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="25" fill="#ffffff" text-anchor="middle">PDF</text>
+  <g stroke="#3d59a1" stroke-width="9" stroke-linecap="round">
+    <path d="M54 100 H128"/>
+    <path d="M54 122 H110"/>
+  </g>
+
+  <!-- the arrow: page becomes picture -->
+  <path d="M62 150 Q62 196 104 196" fill="none" stroke="#e0af68" stroke-width="11" stroke-linecap="round"/>
+  <path d="M98 180 L118 196 L98 212 Z" fill="#e0af68" stroke="#e0af68" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- the greyscale picture it renders to -->
+  <rect x="120" y="112" width="116" height="116" rx="14" fill="#f5f5f5" stroke="#1a1b26" stroke-width="5"/>
+  <rect x="130" y="122" width="96" height="96" rx="6" fill="url(#sky)"/>
+  <circle cx="200" cy="146" r="13" fill="#7a7a7a"/>
+  <path d="M130 218 V196 L160 160 L184 190 L198 176 L226 206 V218 Z" fill="#3c3c3c"/>
+</svg>
