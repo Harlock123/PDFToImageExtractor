@@ -37,7 +37,7 @@ jobs:
       - name: Run it on a sample PDF
         # There are no tests: it must render all four pages of the sample to PNGs.
         run: |
-          dotnet run --project PdfToImageExtractor.csproj -c Release --no-build -- "SampleFiles/COB TEST_PROF (1).pdf"
+          dotnet run --project PdfToImageExtractor.csproj -c Release --no-build -- SampleFiles/sample.pdf
           [ "$(ls SampleFiles/OutputImages/*_PAGE*.png | wc -l)" -eq 4 ]
 
   publish:
@@ -87,7 +87,7 @@ jobs:
               [ "$out" = "PdfToImageExtractor $version" ]
               # It must load the PDFium packed inside it and render every page.
               mkdir -p "$RUNNER_TEMP/sample"
-              cp "SampleFiles/COB TEST_PROF (1).pdf" "$RUNNER_TEMP/sample/sample.pdf"
+              cp SampleFiles/sample.pdf "$RUNNER_TEMP/sample/sample.pdf"
               "$dir/$program" "$RUNNER_TEMP/sample/sample.pdf"
               [ "$(ls "$RUNNER_TEMP"/sample/OutputImages/sample_PAGE*.png | wc -l)" -eq 4 ] ;;
           esac

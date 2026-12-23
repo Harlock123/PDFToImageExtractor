@@ -12,7 +12,7 @@ Docnet.Core (PDFium) to render and SixLabors.ImageSharp to process and save. Eve
 
 ```bash
 dotnet build PdfToImageExtractor.csproj -c Release -warnaserror   # net9.0; CI uses the 10.0.401 SDK
-dotnet run -- "SampleFiles/COB TEST_PROF (1).pdf"   # one argument: the PDF to convert
+dotnet run -- SampleFiles/sample.pdf   # one argument: the PDF to convert
 dotnet run -- --version                             # prints "PdfToImageExtractor <version>"
 dotnet publish PdfToImageExtractor.csproj -c Release -r linux-x64 -o publish   # one self-contained file
 ```
@@ -34,7 +34,7 @@ dotnet publish PdfToImageExtractor.csproj -c Release -r linux-x64 -o publish   #
   - apply `Grayscale()`;
   - flatten onto white and save as PNG.
 - `Assets/`: the icon (see below).
-- `SampleFiles/`: two sample PDFs to try it on, and a Word document of example output images.
+- `SampleFiles/sample.pdf`: a made-up four-page PDF to try it on (CI renders it and expects four PNGs).
 
 ## Rules that keep it working
 
@@ -53,5 +53,5 @@ dotnet publish PdfToImageExtractor.csproj -c Release -r linux-x64 -o publish   #
 - **ImageSharp stays on 3.1.x.** 3.2.0 and later refuse to build without a Six Labors licence key. The project
   suppresses six ImageSharp advisories (fixed only in 3.2.0) that are about decoding, TIFF, ICC profiles and
   HistogramEqualization, none of which this tool uses. Look at them again before adding any of those.
-- **Sample files are real-looking health claims.** The PDFs and the Word document in `SampleFiles/` hold claim
-  data (dates of birth, diagnosis codes, provider and claim numbers). Never put them in a release; don't add more.
+- **Never add real documents to `SampleFiles/`.** The repo is public. The real health-claim samples it once held
+  were purged from history; use made-up PDFs only.
